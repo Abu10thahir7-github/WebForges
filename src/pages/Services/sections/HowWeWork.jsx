@@ -1,0 +1,73 @@
+// src/Componets/Pages/HowWeWork.jsx
+import React from 'react';
+import SectionLabel from '../../../Componets/UI/SectionLabel';
+import SectionTitle from '../../../Componets/shared/SectionTitle';
+
+const STEPS = [
+  {
+    number: '01',
+    title: 'Discover',
+    desc: "We understand your business, audience, goals, and the problem we're solving.",
+    bg: 'bg-white',
+  },
+  {
+    number: '02',
+    title: 'Plan',
+    desc: 'We define the structure, features, technology, and project scope.',
+    bg: 'bg-[#FCF2D9]',
+  },
+  {
+    number: '03',
+    title: 'Design',
+    desc: 'We create a clear and intuitive experience before development begins.',
+    bg: 'bg-[#E9E7FB]',
+  },
+  {
+    number: '04',
+    title: 'Build',
+    desc: 'We develop the solution, integrate the required systems, and test everything carefully.',
+    bg: 'bg-emerald-50',
+  },
+  {
+    number: '05',
+    title: 'Launch',
+    desc: 'We deploy your project and make sure everything works properly in the real world.',
+    bg: 'bg-white',
+  },
+  {
+    number: '06',
+    title: 'Grow',
+    desc: 'We continue improving, maintaining, and automating your digital system as your business evolves.',
+    bg: 'bg-yellow-50',
+  },
+];
+
+export default function HowWeWork() {
+  return (
+    <section className="bg-[#F6F5F3] px-4 py-7 sm:py-10">
+      <div className="mx-auto max-w-6xl">
+        {/* eyebrow */}
+<SectionTitle
+  eyebrow="Our Process"
+  lineOne="From idea to launch,"
+  accentWord="without the"
+  lineTwoRest="complexity."
+/>
+       
+        {/* cards */}
+        <div className="mt-7 grid grid-cols-2 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {STEPS.map((step, i) => (
+            <div key={step.number} className={`rounded-3xl p-4 shadow-sm space-y-1 ${step.bg}`}>
+              <div className='flex items-center gap-2'>
+
+              <span className="text-sm font-semibold text-[#c98f00]">{step.number}</span>
+              <h3 className="text-base font-semibold text-gray-900">{step.title}</h3>
+              </div>
+              <p className=" text-gray-500 text-sm leading-relaxed">{step.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

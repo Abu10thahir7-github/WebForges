@@ -1,68 +1,48 @@
-'use client'
-import { useScroll, useTransform, motion } from 'framer-motion';
+// src/Componets/Animations/DiscoverTextAnimation.jsx
+import { useScroll, useTransform, useSpring, motion } from 'framer-motion';
+import { useRef } from 'react';
 
-import Lenis from "@studio-freight/lenis";
-
-
-
-
-import { useEffect, useRef } from 'react';
-
-export default function DiscoverTextAnimation() {
-
-  const container = useRef();
+export default function DiscoverTextAnimation({ Text }) {
+  const container = useRef(null);
   const { scrollYProgress } = useScroll({
     target: container,
-    offset: ['start end', 'end start']
-  })
+    offset: ['start end', 'end start'],
+  });
 
-  useEffect( () => {
-    const lenis = new Lenis()
-
-    function raf(time) {
-      lenis.raf(time)
-      requestAnimationFrame(raf)
-    }
-
-    requestAnimationFrame(raf)
-  }, [])
+  // smooths the raw scroll value so the transform doesn't visually stutter
+  // on fast/short scroll bursts — cheap, and removes most of the remaining jank
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 300,
+    damping: 40,
+    mass: 0.5,
+  });
 
   return (
-    <main className="overflow-hidden">
-      <div className='md:h-[27vh]'/>
+    <div className="w-full min-w-0 overflow-hidden">
       <div ref={container}>
-
-        <Slide    direction={'right'} left={"-8%"} progress={scrollYProgress}/>
-
-
-
+        <Slide direction="right" left="-4%" progress={smoothProgress} text={Text} />
       </div>
-      <div className='md:h-[20vh]' />
-    </main>
+    </div>
   );
 }
 
-const Slide = (props) => {
-  const direction = props.direction == 'left' ? -1 : 1;
-  const translateX = useTransform(props.progress, [0, 1], [150 * direction, -150 * direction])
+const Slide = props => {
+  const direction = props.direction === 'left' ? -1 : 1;
+  const translateX = useTransform(props.progress, [0, 1], [150 * direction, -150 * direction]);
   return (
-    <motion.div style={{x: translateX, left: props.left}} className="relative flex whitespace-nowrap">
-
-      <Phrase src={props.src}/>
-
+    <motion.div
+      style={{ x: translateX, left: props.left, willChange: 'transform' }}
+      className="relative flex whitespace-nowrap"
+    >
+      <Phrase text={props.text} />
     </motion.div>
-  )
-}
+  );
+};
 
-const Phrase = ({src}) => {
-
+const Phrase = ({ text }) => {
   return (
-    <div className={'px-5 flex gap-5 items-center'}>
-      <a href="/services">
-
-      <p className='text-[9.5vw]'> D<span class="text-style-italic">i</span>sc<span class="text-style-italic">o</span>very <span class="text-style-italic">o</span>ur s<span class="text-style-italic">e</span>rv<span class="text-style-italic">i</span>ces</p>
-
-      </a>
-    </div>
-  )
-}
+    <p className="p-4 sm:px-6 shrink-0 block font-serif text-3xl italic text-gray-700 sm:text-4xl md:text-5xl leading-none text-[13vw] sm:text-[9vw] md:text-[7vw] lg:text-[6vw]">
+      {text}
+    </p>
+  );
+};
